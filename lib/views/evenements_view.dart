@@ -3,7 +3,7 @@ import '../models/evenement.dart';
 import '../models/utilisateur.dart';
 import '../viewmodels/evenement_viewmodel.dart';
 import 'formulaire_evenement_view.dart';
-
+import 'detail_view.dart';
 class EvenementsView extends StatefulWidget {
   final Utilisateur utilisateur;
   final VoidCallback onDeconnexion;
@@ -103,12 +103,18 @@ class _EvenementsViewState extends State<EvenementsView> {
                       subtitle: Text(
                           '${e.date.day}/${e.date.month}/${e.date.year}, ${e.lieu}\n'
                           '${e.estComplet ? "Complet" : "${e.placesRestantes} places restantes"}'),
-                      onTap: mien ? () => _formulaire(e) : null,
+                      onTap: () => Navigator.push(context, MaterialPageRoute(
+    builder: (_) => DetailView(evenementId: e.id, utilisateur: u))),
                       trailing: mien
-                          ? IconButton(
-                              icon: const Icon(Icons.delete),
-                              onPressed: () => _supprimer(e))
-                          : null,
+    ? Row(mainAxisSize: MainAxisSize.min, children: [
+        IconButton(
+            icon: const Icon(Icons.edit),
+            onPressed: () => _formulaire(e)),
+        IconButton(
+            icon: const Icon(Icons.delete),
+            onPressed: () => _supprimer(e)),
+      ])
+    : null,
                     );
                   },
                 );
