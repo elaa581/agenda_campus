@@ -15,12 +15,12 @@ Future<void> main() async {
 class AgendaCampusApp extends StatelessWidget {
   const AgendaCampusApp({super.key});
 
-  @override
+   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp(
       builder: (context, child) => BandeauConnexion(child: child!),
       title: 'Agenda Campus',
-      home: AuthGate(),
+      home: const AuthGate(),
     );
   }
 }
