@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import '../models/utilisateur.dart';
 import '../repositories/auth_repository.dart';
 import 'connexion_view.dart';
-import 'evenements_view.dart';
+import 'accueil_view.dart';
 
 class AuthGate extends StatelessWidget {
   const AuthGate({super.key});
@@ -26,7 +26,7 @@ class AuthGate extends StatelessWidget {
 
             final u = profil.data;
             if (u != null) {
-              return EvenementsView(
+              return AccueilView(
                   utilisateur: u, onDeconnexion: repo.deconnecter);
             }
 

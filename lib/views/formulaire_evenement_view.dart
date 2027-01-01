@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../models/evenement.dart';
 import '../viewmodels/evenement_viewmodel.dart';
+import '../repositories/image_repository.dart';
 
 class FormulaireEvenementView extends StatefulWidget {
   final String organisateurId;
@@ -24,6 +25,7 @@ class _FormulaireState extends State<FormulaireEvenementView> {
   late String _categorie = widget.evenement?.categorie ?? 'Atelier';
   late DateTime? _date = widget.evenement?.date;
   bool _chargement = false;
+  late String? _imageUrl = widget.evenement?.imageUrl;
 
   @override
   void dispose() {
@@ -66,7 +68,7 @@ class _FormulaireState extends State<FormulaireEvenementView> {
       lieu: _lieu.text.trim(),
       places: int.parse(_places.text),
       nbInscrits: widget.evenement?.nbInscrits ?? 0,
-      imageUrl: widget.evenement?.imageUrl,
+      imageUrl: _imageUrl,
       organisateurId: widget.organisateurId,
     ));
     if (!mounted) return;
@@ -95,6 +97,18 @@ class _FormulaireState extends State<FormulaireEvenementView> {
           padding: const EdgeInsets.all(16),
           child: Column(
             children: [
+              if (_imageUrl != null) Image.network(_imageUrl!, height: 150),
+TextButton(
+  onPressed: () async {
+    try {
+      final url = await CloudinaryImageRepository().choisirEtEnvoyer();
+      if (url != null && mounted) setState(() => _imageUrl = url);
+    } catch (_) {
+      if (mounted) _message('Envoi de l\'image impossible.');
+    }
+  },
+  child: const Text('Ajouter une image'),
+),
               _champ(_titre, 'Titre'),
               _champ(_description, 'Description'),
               _champ(_lieu, 'Lieu'),
