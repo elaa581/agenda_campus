@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "521035172254",
+    "project_id": "agenda-campus-elaa581",
+    "storage_bucket": "agenda-campus-elaa581.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:521035172254:android:9d69abfb973572ac15ae8f",
+        "android_client_info": {
+          "package_name": "tn.exemple.agenda_campus"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDUd2RgG_R4Msq7sYml0c4sQYvlFm6ZQlE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
